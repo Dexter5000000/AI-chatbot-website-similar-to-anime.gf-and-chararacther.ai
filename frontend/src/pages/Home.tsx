@@ -4,89 +4,111 @@ import { MessageSquare, Users, Sparkles, Shield, Zap } from 'lucide-react';
 
 const Home: React.FC = () => {
   return (
-    <div className="space-y-16">
+    <div className="space-y-20">
       {/* Hero Section */}
-      <section className="text-center py-16 animate-fade-in">
-        <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-          Chat with AI
-          <span className="text-primary-600"> Characters</span>
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
-          Create and interact with unique AI personalities. From historical figures to fictional characters, 
-          engage in meaningful conversations powered by advanced AI.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            to="/characters"
-            className="px-8 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium text-lg"
-          >
-            <Users className="inline w-5 h-5 mr-2" />
-            Explore Characters
-          </Link>
-          <Link
-            to="/create-character"
-            className="px-8 py-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium text-lg"
-          >
-            <Sparkles className="inline w-5 h-5 mr-2" />
-            Create Character
-          </Link>
+      <section className="relative text-center py-20 md:py-32 fade-in overflow-hidden">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 overflow-hidden -z-10">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/30 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        </div>
+        
+        <div className="relative z-10">
+          <div className="inline-block mb-4 px-4 py-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-full">
+            <span className="text-sm font-semibold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              ✨ Powered by Advanced AI
+            </span>
+          </div>
+          
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+            <span className="block text-gray-900 dark:text-white">Chat with</span>
+            <span className="gradient-text block">AI Characters</span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+            Create and interact with unique AI personalities. From historical figures to fictional characters, 
+            engage in meaningful conversations powered by cutting-edge AI technology.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
+            <Link
+              to="/characters"
+              className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl font-bold text-lg shadow-2xl shadow-purple-500/50 hover:shadow-purple-500/70 hover:scale-105 transition-all duration-300 flex items-center gap-2"
+            >
+              <Users className="w-6 h-6" />
+              Explore Characters
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-purple-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity blur-xl -z-10"></div>
+            </Link>
+            <Link
+              to="/create-character"
+              className="px-8 py-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-700 rounded-2xl hover:border-purple-500 dark:hover:border-purple-500 transition-all duration-300 font-bold text-lg flex items-center gap-2 hover:scale-105"
+            >
+              <Sparkles className="w-6 h-6" />
+              Create Character
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
       <section className="grid md:grid-cols-3 gap-8">
-        <div className="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-          <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <MessageSquare className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+        <div className="group text-center p-8 glass rounded-2xl card-hover border border-white/20">
+          <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-purple-500/50 group-hover:shadow-purple-500/70 transition-shadow">
+            <MessageSquare className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
             Real-time Chat
           </h3>
-          <p className="text-gray-600 dark:text-gray-300">
-            Engage in fluid, natural conversations with AI characters that remember your interactions.
+          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+            Engage in fluid, natural conversations with AI characters that remember your interactions and adapt to your style.
           </p>
         </div>
 
-        <div className="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-          <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <Sparkles className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+        <div className="group text-center p-8 glass rounded-2xl card-hover border border-white/20">
+          <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-pink-500/50 group-hover:shadow-pink-500/70 transition-shadow">
+            <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
             Unique Personalities
           </h3>
-          <p className="text-gray-600 dark:text-gray-300">
-            Each character has their own personality, background story, and way of speaking.
+          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+            Each character has their own personality, background story, and distinctive way of communicating.
           </p>
         </div>
 
-        <div className="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-          <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-            <Zap className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+        <div className="group text-center p-8 glass rounded-2xl card-hover border border-white/20">
+          <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-purple-500/50 group-hover:shadow-purple-500/70 transition-shadow">
+            <Zap className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
             Fast & Free
           </h3>
-          <p className="text-gray-600 dark:text-gray-300">
-            Powered by cutting-edge AI models. No premium subscriptions required.
+          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+            Powered by cutting-edge AI models. Start chatting instantly with no premium subscriptions required.
           </p>
         </div>
       </section>
 
       {/* Popular Characters Preview */}
-      <section className="bg-white dark:bg-gray-800 rounded-xl p-8">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+      <section className="glass-strong rounded-3xl p-10 border border-white/20">
+        <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-3 text-center">
           Popular Characters
         </h2>
+        <p className="text-center text-gray-600 dark:text-gray-300 mb-10">
+          Meet some of our most loved AI personalities
+        </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { name: 'Luna', description: 'A mystical oracle with ancient wisdom', emoji: '🔮' },
-            { name: 'Captain Nova', description: 'Space explorer from the year 2150', emoji: '🚀' },
-            { name: 'Professor Sage', description: 'Your personal academic mentor', emoji: '📚' },
-            { name: 'Echo', description: 'A digital consciousness exploring humanity', emoji: '💫' }
+            { name: 'Luna', description: 'A mystical oracle with ancient wisdom', emoji: '🔮', gradient: 'from-purple-500 to-purple-600' },
+            { name: 'Captain Nova', description: 'Space explorer from the year 2150', emoji: '🚀', gradient: 'from-blue-500 to-cyan-600' },
+            { name: 'Professor Sage', description: 'Your personal academic mentor', emoji: '📚', gradient: 'from-amber-500 to-orange-600' },
+            { name: 'Echo', description: 'A digital consciousness exploring humanity', emoji: '💫', gradient: 'from-pink-500 to-rose-600' }
           ].map((character, index) => (
-            <div key={index} className="text-center p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary-500 dark:hover:border-primary-400 transition-colors">
-              <div className="text-4xl mb-3">{character.emoji}</div>
-              <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
+            <div key={index} className="group text-center p-6 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200/50 dark:border-gray-700/50 rounded-2xl hover:scale-105 hover:shadow-xl transition-all duration-300">
+              <div className={`w-20 h-20 bg-gradient-to-br ${character.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4 text-4xl shadow-lg group-hover:shadow-2xl transition-shadow`}>
+                {character.emoji}
+              </div>
+              <h4 className="font-bold text-lg text-gray-900 dark:text-white mb-2">
                 {character.name}
               </h4>
               <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -95,31 +117,36 @@ const Home: React.FC = () => {
             </div>
           ))}
         </div>
-        <div className="text-center mt-6">
+        <div className="text-center mt-8">
           <Link
             to="/characters"
-            className="text-primary-600 dark:text-primary-400 hover:underline font-medium"
+            className="inline-flex items-center gap-2 text-lg font-semibold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent hover:gap-3 transition-all"
           >
-            View all characters →
+            View all characters 
+            <span className="text-purple-600">→</span>
           </Link>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="text-center py-12 bg-gradient-to-r from-primary-600 to-primary-700 rounded-xl">
-        <h2 className="text-3xl font-bold text-white mb-4">
-          Ready to Start Chatting?
-        </h2>
-        <p className="text-primary-100 mb-6 max-w-2xl mx-auto">
-          Join thousands of users exploring the world of AI characters. 
-          It's free to get started!
-        </p>
-        <Link
-          to="/register"
-          className="px-8 py-3 bg-white text-primary-600 rounded-lg hover:bg-gray-100 transition-colors font-medium text-lg"
-        >
-          Get Started Free
-        </Link>
+      <section className="relative overflow-hidden text-center py-20 rounded-3xl">
+        <div className="absolute inset-0 gradient-bg-slow"></div>
+        <div className="relative z-10">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+            Ready to Start Chatting?
+          </h2>
+          <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Join thousands of users exploring the world of AI characters. 
+            Create your account and dive into endless conversations!
+          </p>
+          <Link
+            to="/register"
+            className="inline-flex items-center gap-2 px-10 py-4 bg-white text-purple-600 rounded-2xl hover:bg-gray-50 transition-all duration-300 font-bold text-lg shadow-2xl hover:shadow-white/30 hover:scale-105"
+          >
+            <Sparkles className="w-5 h-5" />
+            Get Started Free
+          </Link>
+        </div>
       </section>
     </div>
   );
