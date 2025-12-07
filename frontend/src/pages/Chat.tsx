@@ -149,27 +149,30 @@ const Chat: React.FC = () => {
   }
 
   return (
-    <div className="h-[calc(100vh-8rem)] flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+    <div className="h-[calc(100vh-8rem)] flex flex-col glass-strong rounded-3xl overflow-hidden border border-white/20 shadow-2xl">
       {/* Chat Header */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
+      <div className="glass-strong border-b border-white/20 p-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-4">
             <Link
               to="/characters"
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+              className="p-2.5 hover:bg-white/50 dark:hover:bg-white/5 rounded-xl transition-all duration-300"
             >
               <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
             </Link>
-            <img
-              src={character.avatar}
-              alt={character.name}
-              className="w-10 h-10 rounded-full"
-            />
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl blur-md opacity-50"></div>
+              <img
+                src={character.avatar}
+                alt={character.name}
+                className="relative w-12 h-12 rounded-2xl ring-2 ring-white/50 dark:ring-white/20"
+              />
+            </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white">
+              <h3 className="font-bold text-lg text-gray-900 dark:text-white">
                 {character.name}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-1">
                 {character.description}
               </p>
             </div>
@@ -177,12 +180,12 @@ const Chat: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={handleClearHistory}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-600 dark:text-gray-400"
+              className="p-2.5 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 rounded-xl transition-all duration-300 text-gray-600 dark:text-gray-400"
               title="Clear chat history"
             >
               <Trash2 className="w-5 h-5" />
             </button>
-            <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-600 dark:text-gray-400">
+            <button className="p-2.5 hover:bg-white/50 dark:hover:bg-white/5 rounded-xl transition-all duration-300 text-gray-600 dark:text-gray-400">
               <MoreVertical className="w-5 h-5" />
             </button>
           </div>
@@ -190,18 +193,20 @@ const Chat: React.FC = () => {
       </div>
 
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-6 space-y-4">
         {messages.length === 0 ? (
-          <div className="text-center py-8">
-            <div className="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-2xl">💬</span>
+          <div className="flex items-center justify-center h-full">
+            <div className="text-center py-12">
+              <div className="w-24 h-24 bg-gradient-to-br from-purple-500 to-pink-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
+                <span className="text-5xl">💬</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+                Start a conversation
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400 text-lg">
+                Send a message to {character.name} to begin chatting
+              </p>
             </div>
-            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
-              Start a conversation
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              Send a message to {character.name} to begin chatting
-            </p>
           </div>
         ) : (
           messages.map((message) => (
@@ -210,13 +215,15 @@ const Chat: React.FC = () => {
         )}
         
         {isTyping && (
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
-            <div className="bg-gray-200 dark:bg-gray-700 rounded-lg px-4 py-2">
-              <div className="flex space-x-1">
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                <div className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+          <div className="flex items-center space-x-3 message-enter">
+            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center">
+              <div className="w-6 h-6 bg-white rounded-xl"></div>
+            </div>
+            <div className="glass px-5 py-3 rounded-2xl border border-white/20">
+              <div className="flex space-x-1.5">
+                <div className="w-2.5 h-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full typing-indicator"></div>
+                <div className="w-2.5 h-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full typing-indicator" style={{ animationDelay: '0.2s' }}></div>
+                <div className="w-2.5 h-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full typing-indicator" style={{ animationDelay: '0.4s' }}></div>
               </div>
             </div>
           </div>
@@ -225,21 +232,21 @@ const Chat: React.FC = () => {
       </div>
 
       {/* Message Input */}
-      <div className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4">
-        <form onSubmit={handleSendMessage} className="flex space-x-2">
+      <div className="glass-strong border-t border-white/20 p-5">
+        <form onSubmit={handleSendMessage} className="flex space-x-3">
           <input
             ref={inputRef}
             type="text"
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             placeholder={`Message ${character.name}...`}
-            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="flex-1 px-5 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-2xl bg-white/50 dark:bg-gray-800/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all placeholder:text-gray-400"
             maxLength={2000}
           />
           <button
             type="submit"
             disabled={!newMessage.trim()}
-            className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl hover:shadow-lg hover:shadow-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-semibold hover:scale-105 disabled:hover:scale-100"
           >
             <Send className="w-5 h-5" />
           </button>
